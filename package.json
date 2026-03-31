@@ -8,8 +8,10 @@
 	"scripts": {
 		"test": "echo \"Error: no se encontró el script test\" && exit 1",
 		"start": "node app.js",
-		"dev": "nodemon app.js"
+		"dev": "nodemon app.js",
+		"seed": "node src/utils/seed.js"
 	},
+
 	"keywords": [],
 	"license": "ISC",
 	"dependencies": {

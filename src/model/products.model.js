@@ -1,7 +1,8 @@
 import mongoose from "mongoose";
 import paginate from "mongoose-paginate-v2";
+import MONGO_URI from "../utils/config.js";
 
-mongoose.connect("mongodb://localhost:27017/ecommerce");
+mongoose.connect(MONGO_URI);
 
 const productsSchema = new mongoose.Schema(
 	{
@@ -56,7 +57,7 @@ productsSchema.plugin(paginate);
 productsSchema.index({ price: 1 });
 productsSchema.index({ title: 1 }, { unique: true });
 productsSchema.index({ code: 1 }, { unique: true });
-productsSchema.index({ description: text });
+productsSchema.index({ description: "text" });
 productsSchema.index({ category: 1 });
 
 const Product = mongoose.model("Product", productsSchema);

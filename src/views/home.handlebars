@@ -1,6 +1,29 @@
-<h1>Lista de Productos Estática</h1>
-<ul>
-	{{#each productos}}
-		<li>{{this.title}} - ${{this.price}}</li>
-	{{/each}}
-</ul>
+<div
+	style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;"
+>
+	<h1>Lista de Productos</h1>
+	<a href="#" id="cart-link">Ver carrito</a>
+	<div class="products-container">
+		{{#each products}}
+			<article class="product-item">
+				<img src="{{this.thumbnails}}" alt="{{this.title}}" />
+				<p>{{this.title}}</p>
+				<p>${{this.price}}</p>
+				<div>
+					<a href="/products/{{this._id}}">Ver detalles</a>
+					<button onclick="addProduct('{{this._id}}')">Agregar al
+						carrito</button>
+					<button onclick="deleteProduct('{{this._id}}')">Eliminar del
+						carrito</button>
+				</div>
+			</article>
+		{{/each}}
+	</div>
+	<div style="display: flex; gap: 1rem; align-self: center;">
+		{{#each links}}
+			<a href="{{this.link}}">{{this.number}}</a>
+		{{/each}}
+	</div>
+</div>
+
+<script src="/utils.js"></script>

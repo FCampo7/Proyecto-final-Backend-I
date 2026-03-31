@@ -18,6 +18,9 @@ La carpeta postman contiene la colección de Postman para probar la API.
 │   ├── data
 │   │   ├── carts.json
 │   │   └── products.json
+│   ├── model
+│   │   ├── cart.model.js
+│   │   └── products.model.js
 │   ├── public
 │   │   └── realTimeProducts.js
 │   ├── routes
@@ -54,17 +57,21 @@ La carpeta postman contiene la colección de Postman para probar la API.
 
 1. Clonar el repositorio
 2. Instalar dependencias con `npm install`
-3. Ejecutar
-    1. Modo desarrollo con nodemon: `npm run dev`
-    2. Modo producción: `npm run start`
+3. Modificar la variable MONGO_URI en el archivo src/utils/config.js con la URI de tu base de datos
+4. Ejecutar
+    1. Crear productos iniciales: `npm run seed`
+    2. Modo desarrollo con nodemon: `npm run dev`
+    3. Modo producción: `npm run start`
 
 ### Con bun
 
 1. Clonar el repositorio
 2. Instalar dependencias con `bun install`
-3. Ejecutar
-    1. Modo desarrollo con nodemon: `bun run dev`
-    2. Modo producción: `bun run start`
+3. Modificar la variable MONGO_URI en el archivo src/utils/config.js con la URI de tu base de datos
+4. Ejecutar
+    1. Crear productos iniciales: `bun run seed`
+    2. Modo desarrollo con nodemon: `bun run dev`
+    3. Modo producción: `bun run start`
 
 ## Endpoints
 
