@@ -22,15 +22,25 @@ La carpeta postman contiene la colección de Postman para probar la API.
 │   │   ├── cart.model.js
 │   │   └── products.model.js
 │   ├── public
-│   │   └── realTimeProducts.js
+│   │   ├── css
+│   │   │   └── styles.css
+│   │   ├── images/
+│   │   ├── realTimeProducts.js
+│   │   └── utils.js
 │   ├── routes
 │   │   ├── carts.router.js
-│   │   └── products.router.js
+│   │   ├── products.router.js
+│   │   └── views.router.js
+│   ├── utils
+│   │   ├── config.js
+│   │   └── seed.js
 │   ├── views
 │   │   ├── layouts
 │   │   │   └── main.handlebars
 │   │   ├── home.handlebars
-│   │   └── realTimeProducts.handlebars
+│   │   ├── realTimeProducts.handlebars
+│   │   ├── viewCart.handlebars
+│   │   └── viewDetails.handlebars
 │   ├── cartManager.js
 │   └── productManager.js
 ├── app.js

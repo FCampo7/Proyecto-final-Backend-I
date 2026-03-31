@@ -37,18 +37,15 @@ app.use("/", viewsRouter);
  */
 
 app.get("/api", (req, res) => {
-	res.render("home");
+	res.render("api");
 });
 
-app.get("/products", async (req, res) => {
-	const { products } = await productsRouter.get("/");
-	res.render("home", { products });
-});
-
+// Esto ya no se utiliza pero no se si tengo que eliminarlo para la entrega o no
 app.get("/realtimeproducts", (req, res) => {
-	res.render("realTimeProducts"); // Esta será tu nueva vista
+	res.render("realTimeProducts");
 });
 
+// Esto ya no se utiliza pero no se si tengo que eliminarlo para la entrega o no
 app.get("/home", async (req, res) => {
 	const productos = await productManager.getProducts();
 	res.render("home", { productos });

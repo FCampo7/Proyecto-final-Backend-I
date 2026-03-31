@@ -1,24 +1,34 @@
-<div
-	style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;"
->
-	<h1>Carrito</h1>
+<div class="main-div">
+	<div style="display: flex; align-items: center; width: 100%;">
+		<a href="/products" style="flex: 1;">Volver a productos</a>
+
+		<h1 style="flex: 2; text-align: center; margin: 0;">
+			Carrito
+		</h1>
+
+		<div style="flex: 1;"></div>
+	</div>
 	<div class="products-container">
-		{{#each products}}
-			<article class="product-item">
-				<img
-					src="{{this.product.thumbnails}}"
-					alt="{{this.product.title}}"
-				/>
-				<p>{{this.product.title}}</p>
-				<p>${{this.product.price}}</p>
-				<p>Cantidad: {{this.quantity}}</p>
-				<div>
-					<button
-						onclick="deleteProduct('{{this.product._id}}')"
-					>Eliminar del carrito</button>
-				</div>
-			</article>
-		{{/each}}
+		{{#if products}}
+			{{#each products}}
+				<article class="product-item">
+					<img
+						src="{{this.product.thumbnails}}"
+						alt="{{this.product.title}}"
+					/>
+					<p>{{this.product.title}}</p>
+					<p>${{this.product.price}}</p>
+					<p>Cantidad: {{this.quantity}}</p>
+					<div>
+						<button
+							onclick="deleteProduct('{{this.product._id}}')"
+						>Eliminar del carrito</button>
+					</div>
+				</article>
+			{{/each}}
+		{{else}}
+			<p>No hay productos en el carrito</p>
+		{{/if}}
 	</div>
 	<div style="display: flex; gap: 1rem; align-self: center;">
 		{{#each links}}

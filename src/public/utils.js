@@ -43,6 +43,7 @@ const addProduct = async (pid) => {
 		);
 		const data = await response.json();
 		console.log(data);
+		alert("Producto agregado al carrito");
 	} catch (error) {
 		console.log("error: ", error);
 	}
@@ -68,6 +69,7 @@ const deleteProduct = async (pid) => {
 		const data = await response.json();
 		console.log(data);
 		window.location.reload();
+		alert("Producto eliminado del carrito");
 	} catch (error) {
 		console.log("error: ", error);
 	}

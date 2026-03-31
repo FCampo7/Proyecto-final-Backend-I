@@ -1,12 +1,23 @@
-<div
-	style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;"
->
-	<h1>{{product.title}}</h1>
-	<img src="{{product.thumbnails}}" alt="{{product.title}}" />
-	<p>{{product.description}}</p>
-	<p>${{product.price}}</p>
-	<button onclick="addProduct('{{product._id}}')">Agregar al carrito</button>
-	<button onclick="deleteProduct('{{product._id}}')">Eliminar del carrito</button>
+<div class="main-div">
+	<div style="display: flex; align-items: center; width: 100%;">
+		<a href="/products" style="flex: 1;">Volver a productos</a>
+
+		<h1
+			style="flex: 2; text-align: center; margin: 0;"
+		>{{product.title}}</h1>
+
+		<div style="flex: 1;"></div>
+	</div>
+	<div class="product-item">
+		<img src="{{product.thumbnails}}" alt="{{product.title}}" />
+		<p>{{product.description}}</p>
+		<p>${{product.price}}</p>
+		<div class="buttons-div">
+			<button onclick="addProduct('{{product._id}}')">Agregar al carrito</button>
+			<button onclick="deleteProduct('{{product._id}}')">Eliminar del
+				carrito</button>
+		</div>
+	</div>
 </div>
 
 <script src="/utils.js"></script>
