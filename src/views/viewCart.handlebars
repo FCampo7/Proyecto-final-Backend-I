@@ -1,0 +1,30 @@
+<div
+	style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;"
+>
+	<h1>Carrito</h1>
+	<div class="products-container">
+		{{#each products}}
+			<article class="product-item">
+				<img
+					src="{{this.product.thumbnails}}"
+					alt="{{this.product.title}}"
+				/>
+				<p>{{this.product.title}}</p>
+				<p>${{this.product.price}}</p>
+				<p>Cantidad: {{this.quantity}}</p>
+				<div>
+					<button
+						onclick="deleteProduct('{{this.product._id}}')"
+					>Eliminar del carrito</button>
+				</div>
+			</article>
+		{{/each}}
+	</div>
+	<div style="display: flex; gap: 1rem; align-self: center;">
+		{{#each links}}
+			<a href="{{this.link}}">{{this.number}}</a>
+		{{/each}}
+	</div>
+</div>
+
+<script src="/utils.js"></script>

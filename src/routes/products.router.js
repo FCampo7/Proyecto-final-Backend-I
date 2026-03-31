@@ -1,9 +1,5 @@
 import express from "express";
-import { ProductManager } from "../productManager.js";
-import path from "path";
-
-const pathFile = path.join(process.cwd(), "src", "data", "products.json");
-const productManager = new ProductManager(pathFile);
+import Product from "../model/products.model.js";
 
 export const productsRouter = express.Router();
 
@@ -15,18 +11,38 @@ export const productsRouter = express.Router();
 
 productsRouter.get("/", async (req, res) => {
 	try {
-		const products = await productManager.getProducts();
-		res.status(200).json({ status: "success", products });
+		const {
+			limit = 10,
+			page = 1,
+			category = null,
+			order = "asc",
+		} = req.query;
+
+		const filter = category ? { category } : {};
+
+		const sortOrder = order === "asc" ? 1 : -1;
+
+		const data = await Product.paginate(filter, {
+			limit,
+			page,
+			sort: { price: sortOrder },
+			select: "-__v -createdAt -updatedAt",
+		});
+
+		const products = data.docs;
+		delete data.docs;
+
+		res.status(200).json({ status: "success", payload: products, ...data });
 	} catch (error) {
 		res.status(500).json({ status: "error", message: error.message });
 	}
 });
 
-productsRouter.get("/:id", async (req, res) => {
+productsRouter.get("/:pid", async (req, res) => {
 	try {
-		const { id } = req.params;
-		const product = await productManager.getProductById(id);
-		res.status(200).json({ status: "success", product });
+		const pid = req.params.pid;
+		const product = await Product.findById(pid);
+		res.status(200).json({ status: "success", payload: product });
 	} catch (error) {
 		res.status(500).json({ status: "error", message: error.message });
 	}
@@ -35,8 +51,8 @@ productsRouter.get("/:id", async (req, res) => {
 productsRouter.post("/", async (req, res) => {
 	try {
 		const product = req.body;
-		const newProduct = await productManager.addProduct(product);
-		res.status(201).json({ status: "success", product: newProduct });
+		const newProduct = await Product.create(product);
+		res.status(201).json({ status: "success", payload: newProduct });
 	} catch (error) {
 		res.status(500).json({ status: "error", message: error.message });
 	}
@@ -44,19 +60,31 @@ productsRouter.post("/", async (req, res) => {
 
 productsRouter.put("/:pid", async (req, res) => {
 	try {
-		const { pid } = req.params;
+		const pid = req.params.pid;
 		const productData = req.body;
+
 		if (productData.id) {
 			return res.status(500).json({
 				status: "error",
 				message: "No se puede cambiar el id",
 			});
 		}
-		const updatedProduct = await productManager.updateProduct(
+
+		const updatedProduct = await Product.findByIdAndUpdate(
 			pid,
 			productData,
+			{
+				new: true,
+				runValidators: true,
+			},
 		);
-		res.status(200).json({ status: "success", product: updatedProduct });
+
+		if (!updatedProduct)
+			return res
+				.status(404)
+				.json({ status: "error", message: "Producto no encontrado" });
+
+		res.status(200).json({ status: "success", payload: updatedProduct });
 	} catch (error) {
 		res.status(500).json({ status: "error", message: error.message });
 	}
@@ -64,11 +92,21 @@ productsRouter.put("/:pid", async (req, res) => {
 
 productsRouter.delete("/:pid", async (req, res) => {
 	try {
-		const { pid } = req.params;
-		await productManager.deleteProduct(pid);
+		const pid = req.params.pid;
+		const deletedProduct = await Product.findByIdAndDelete(pid);
 
-		const listaActualizada = await productManager.getProducts();
-		req.io.emit("productos", listaActualizada);
+		if (!deletedProduct)
+			return res
+				.status(404)
+				.json({ status: "error", message: "Producto no encontrado" });
+
+		const listaActualizada = await Product.find();
+
+		try {
+			req.io.emit("productos", listaActualizada);
+		} catch (error) {
+			console.log(error.message);
+		}
 
 		res.status(204).send();
 	} catch (error) {

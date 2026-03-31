@@ -1,8 +1,8 @@
 {
   "info": {
-    "_postman_id": "1c3375e0-9e48-4eb6-87e0-fef138e16da0",
+    "_postman_id": "c7ce437e-0b4b-4bd6-b1c1-14d6e224f9d2",
     "name": "Primera entrega Backend I",
-    "description": "Test de casos positivos y negativos de la API REST de la primera entrega de backend I",
+    "description": "Test de casos positivos y negativos de la API REST de la primera entrega de backend I\n\nCambiar los IDs de los endpoints con IDs existentes en la base de datos",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "44799035"
   },
@@ -40,7 +40,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "http://localhost:8080/api/products/10c2e58c-4bc9-4387-9ca7-55e5c4435165",
+                  "raw": "http://localhost:8080/api/products/69cbe7f4dea0cf7e203b03af",
                   "protocol": "http",
                   "host": [
                     "localhost"
@@ -49,7 +49,7 @@
                   "path": [
                     "api",
                     "products",
-                    "10c2e58c-4bc9-4387-9ca7-55e5c4435165"
+                    "69cbe7f4dea0cf7e203b03af"
                   ]
                 }
               },
@@ -62,7 +62,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"Producto 2\",\n  \"description\": \"Producto a agregar\",\n  \"code\": \"M1kp0934\",\n  \"price\": 13012,\n  \"status\": false,\n  \"stock\": 0,\n  \"category\": \"Producto\",\n  \"thumbnails\": [\n    \"frente.png\",\n    \"dorsol.png\"\n  ]\n}",
+                  "raw": "{\n  \"title\": \"Producto 2\",\n  \"description\": \"Producto a agregar\",\n  \"code\": \"M1kp0934\",\n  \"price\": 13012,\n  \"status\": false,\n  \"stock\": 0,\n  \"category\": \"Otros\",\n  \"thumbnails\": [\n    \"frente.png\",\n    \"dorsol.png\"\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -99,7 +99,7 @@
                   }
                 },
                 "url": {
-                  "raw": "http://localhost:8080/api/products/10c2e58c-4bc9-4387-9ca7-55e5c4435165",
+                  "raw": "http://localhost:8080/api/products/69cbe7f4dea0cf7e203b03af",
                   "protocol": "http",
                   "host": [
                     "localhost"
@@ -108,7 +108,7 @@
                   "path": [
                     "api",
                     "products",
-                    "10c2e58c-4bc9-4387-9ca7-55e5c4435165"
+                    "69cbe7f4dea0cf7e203b03af"
                   ]
                 }
               },
@@ -120,7 +120,7 @@
                 "method": "DELETE",
                 "header": [],
                 "url": {
-                  "raw": "http://localhost:8080/api/products/55391a74-f142-4eab-a700-869208eec0fe",
+                  "raw": "http://localhost:8080/api/products/69cbead441e229f296e0c314",
                   "protocol": "http",
                   "host": [
                     "localhost"
@@ -129,7 +129,41 @@
                   "path": [
                     "api",
                     "products",
-                    "55391a74-f142-4eab-a700-869208eec0fe"
+                    "69cbead441e229f296e0c314"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener Productos con Query Params",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/products?limit=5&page=1&order=desc",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "5"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "order",
+                      "value": "desc"
+                    }
                   ]
                 }
               },
@@ -227,7 +261,7 @@
                 "method": "DELETE",
                 "header": [],
                 "url": {
-                  "raw": "http://localhost:8080/api/products/10c2e58c-4bc9",
+                  "raw": "http://localhost:8080/api/products/10c2e58c4bc9",
                   "protocol": "http",
                   "host": [
                     "localhost"
@@ -236,7 +270,7 @@
                   "path": [
                     "api",
                     "products",
-                    "10c2e58c-4bc9"
+                    "10c2e58c4bc9"
                   ]
                 }
               },
@@ -279,7 +313,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "http://localhost:8080/api/carts/4d9da95d-715b-4b39-8989-9b30142b9438",
+                  "raw": "http://localhost:8080/api/carts/69cbeb4641e229f296e0c323",
                   "protocol": "http",
                   "host": [
                     "localhost"
@@ -288,7 +322,7 @@
                   "path": [
                     "api",
                     "carts",
-                    "4d9da95d-715b-4b39-8989-9b30142b9438"
+                    "69cbeb4641e229f296e0c323"
                   ]
                 }
               },
@@ -321,7 +355,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n    \"quantity\": 1\n}",
+                  "raw": "{\n    \"quantity\": 10\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -329,7 +363,7 @@
                   }
                 },
                 "url": {
-                  "raw": "http://localhost:8080/api/carts/4d9da95d-715b-4b39-8989-9b30142b9438/products/10c2e58c-4bc9-4387-9ca7-55e5c4435165",
+                  "raw": "http://localhost:8080/api/carts/69cbeb4641e229f296e0c323/products/69cbe7f4dea0cf7e203b03a6",
                   "protocol": "http",
                   "host": [
                     "localhost"
@@ -338,9 +372,115 @@
                   "path": [
                     "api",
                     "carts",
-                    "4d9da95d-715b-4b39-8989-9b30142b9438",
+                    "69cbeb4641e229f296e0c323",
                     "products",
-                    "10c2e58c-4bc9-4387-9ca7-55e5c4435165"
+                    "69cbe7f4dea0cf7e203b03a6"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar cantidad de producto en carrito",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"quantity\": 5\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/carts/69cbeb4641e229f296e0c323/products/69cbe7f4dea0cf7e203b03a7",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "carts",
+                    "69cbeb4641e229f296e0c323",
+                    "products",
+                    "69cbe7f4dea0cf7e203b03a7"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar carrito con arreglo de productos",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"products\": [\n        {\n            \"product\": \"69cbe7f4dea0cf7e203b03a7\",\n            \"quantity\": 2\n        },\n        {\n            \"product\": \"69cbe7f4dea0cf7e203b03a8\",\n            \"quantity\": 3\n        }\n    ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/carts/69cbeb4641e229f296e0c323",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "carts",
+                    "69cbeb4641e229f296e0c323"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar un producto de un carrito",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/carts/69cbeb4641e229f296e0c323/products/69cbe7f4dea0cf7e203b03a7",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "carts",
+                    "69cbeb4641e229f296e0c323",
+                    "products",
+                    "69cbe7f4dea0cf7e203b03a7"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Vaciar carrito",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/carts/69cbeb4641e229f296e0c323",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "carts",
+                    "69cbeb4641e229f296e0c323"
                   ]
                 }
               },
@@ -358,7 +498,7 @@
                 "method": "POST",
                 "header": [],
                 "url": {
-                  "raw": "http://localhost:8080/api/carts/4d9da95d-715b-4b39-8989-9b30142b9438/products/10000",
+                  "raw": "http://localhost:8080/api/carts/4d9da95d-715b-4b39-8989-9b30142b9438/products/69cbe7f4dea0cf7e203b03a6",
                   "protocol": "http",
                   "host": [
                     "localhost"
@@ -369,7 +509,7 @@
                     "carts",
                     "4d9da95d-715b-4b39-8989-9b30142b9438",
                     "products",
-                    "10000"
+                    "69cbe7f4dea0cf7e203b03a6"
                   ]
                 }
               },
@@ -414,6 +554,68 @@
                     "api",
                     "carts",
                     "4d9da95d-715b"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar cantidad de producto (Cantidad invalida)",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"quantity\": -1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/carts/69cbe7f4dea0cf7e203b03b1/products/69cbe7f4dea0cf7e203b03a6",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "carts",
+                    "69cbe7f4dea0cf7e203b03b1",
+                    "products",
+                    "69cbe7f4dea0cf7e203b03a6"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar carrito (No es arreglo)",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"products\": \"esto no es un arreglo\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/carts/69cbeb4641e229f296e0c323",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "carts",
+                    "69cbeb4641e229f296e0c323"
                   ]
                 }
               },
